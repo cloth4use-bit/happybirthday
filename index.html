@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>birthday.exe 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#090909;color:#fff;font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:
+radial-gradient(circle at 15% 10%,#ff149355,transparent 24%),
+radial-gradient(circle at 85% 80%,#ff4db855,transparent 27%),
+linear-gradient(transparent 96%,#ff149920 96%);z-index:-2}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px);mix-blend-mode:overlay;z-index:20}
+a{color:inherit}.desktop{max-width:1100px;margin:auto;padding:26px 16px 80px}
+.window{border:2px solid #f7f7f7;background:#111;box-shadow:7px 7px 0 #ff1493,0 0 35px #ff149355;margin:22px auto}
+.titlebar{height:34px;background:linear-gradient(#ff75bd,#d50073);display:flex;align-items:center;justify-content:space-between;padding:0 8px;color:#fff;font-weight:bold;text-shadow:1px 1px #7a003f}
+.controls{display:flex;gap:4px}.controls b{background:#eee;color:#222;border:1px solid #555;width:22px;height:21px;text-align:center;line-height:19px;font-size:13px}
+.content{padding:24px}
+.hero{text-align:center;padding:55px 20px 48px;position:relative;overflow:hidden}
+.kicker{font-family:"VT323",monospace;color:#ff73bd;font-size:24px;letter-spacing:3px}
+h1{font-family:"Press Start 2P",monospace;font-size:clamp(32px,7vw,72px);line-height:1.2;margin:20px 0;color:#fff;text-shadow:3px 3px #ff1493,6px 6px #fff;letter-spacing:-3px}
+.name{font-family:"VT323",monospace;font-size:44px;color:#ff8bc9;text-shadow:0 0 12px #ff1493;margin-bottom:24px}
+.icon-desktop{display:flex;justify-content:center;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:28px auto 34px;max-width:700px}
+.cute-icon img{width:82px;height:92px;object-fit: contain;image-rendering: auto;filter: drop-shadow(0 0 8px #ff11493);}
+.cute-icon{width:82px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;cursor:pointer;transition:.25s;filter:drop-shadow(0 0 7px #ff1493)}
+.cute-icon span{font-family:"VT323",monospace;font-size:17px;color:#fff;margin-top:6px;text-shadow:1px 1px #ff1493}
+.cute-icon:hover{transform:translateY(-8px) rotate(-3deg) scale(1.08);filter:drop-shadow(0 0 18px #ff1493)}
+.cute-icon:nth-child(even):hover{transform:translateY(-8px) rotate(3deg) scale(1.08)}
+.cake{font-size:110px;filter:drop-shadow(0 0 18px #ff1493);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-2deg)}}
+.btn{display:inline-block;margin:10px;padding:13px 20px;border:2px solid #fff;background:#ff1493;color:#fff;text-decoration:none;font-weight:bold;box-shadow:4px 4px #fff;color:#17000e;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px #fff}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:22px}
+.terminal{font-family:"VT323",monospace;font-size:22px;line-height:1.35;color:#ffb6dc;min-height:250px}
+.terminal .prompt{color:#fff}.cursor{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.player{font-family:"VT323",monospace;font-size:22px}.screen{border:2px inset #ddd;background:#050505;padding:20px;margin-bottom:14px;color:#ff72bc}
+.progress{height:13px;background:#333;border:1px solid #fff;margin:12px 0}.progress i{display:block;width:42%;height:100%;background:#ff1493}
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.photo{background:#f4f4f4;padding:9px 9px 25px;color:#111;transform:rotate(var(--r));transition:.3s;cursor:pointer;box-shadow:0 5px 16px #000}
+.photo:hover{transform:rotate(0) scale(1.05);z-index:2}.photo img{width:100%;height:210px;object-fit:cover;display:block}.caption{text-align:center;font-family:"VT323";font-size:20px;margin-top:7px}
+.note{font-size:17px;line-height:1.8;color:#f8dceb}.note strong{color:#ff72bc}
+.gift{text-align:center;padding:40px}.giftbox{font-size:90px;cursor:pointer;filter:drop-shadow(0 0 15px #ff1493);transition:.3s}.giftbox:hover{transform:scale(1.12) rotate(3deg)}
+.hidden{display:none}.surprise{font-family:"VT323";font-size:28px;color:#ff8dcc;margin-top:15px}
+.taskbar{position:fixed;bottom:0;left:0;right:0;height:42px;background:linear-gradient(#f0f0f0,#aaa);border-top:2px solid #fff;display:flex;align-items:center;gap:8px;padding:4px 8px;color:#111;z-index:30;font-size:13px}
+.start{background:linear-gradient(#79c96b,#237b25);color:#fff;font-weight:bold;padding:7px 13px;border-radius:2px}
+.task{background:#ddd;border:1px outset #fff;padding:7px 12px}.clock{margin-left:auto;background:#ddd;padding:7px}
+.star{position:fixed;color:#ff69b4;pointer-events:none;animation:float 5s linear infinite;z-index:-1}@keyframes float{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-10vh) rotate(360deg)}}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:50;padding:20px}.modal.show{display:grid}.modal img{max-width:92vw;max-height:85vh;border:5px solid #fff;box-shadow:0 0 35px #ff1493}.close{position:fixed;top:20px;right:20px;background:#ff1493;color:#fff;border:2px solid #fff;padding:9px 15px;font-weight:bold}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.memories{grid-template-columns:repeat(2,1fr)}.photo img{height:180px}.content{padding:17px}h1{font-size:32px}.icon-desktop{gap:10px}.cute-icon{width:72px}}
+@media(max-width:450px){.memories{grid-template-columns:1fr}.photo img{height:260px}.task{display:none}}
+</style>
+</head>
+<body>
+<div id="sparkles"></div>
+<main class="desktop">
+
+<section class="window hero">
+ <div class="titlebar"><span>birthday.exe</span><span class="controls"><b>_</b><b>□</b><b>×</b></span></div>
+ <div class="content">
+  <div class="kicker">★ YOU'VE GOT MAIL ★</div>
+  <h1>HAPPY<br>BIRTHDAY</h1>
+  <div class="name">♡ YOUR SPECIAL DAY ♡</div>
+  <div class="icon-desktop">
+    <div class="cute-icon"><img src="icons/ribbon.png" alt="ribbon"><span>ribbon.exe</span></div>
+    <div class="cute-icon"><img src="icons/music.png" alt="music"><span>music.exe</span></div>
+    <div class="cute-icon"><img src="icons/love.png" alt="love"><span>love.exe</span></div>
+    <div class="cute-icon"><img src="icons/photos.png" alt="photos"><span>photos.exe</span></div>
+    <div class="cute-icon"><img src="icons/magic.png" alt="magic"><span>magic.exe</span></div>
+    <div class="cute-icon"><img src="icons/gift.png" alt="gift"><span>gift.exe</span></div>
+  </div>
+  <p>your new year has officially loaded...</p>
+  <button class="btn" onclick="openGift()">OPEN YOUR GIFT.exe</button>
+  <div id="surprise" class="surprise hidden">✨ SURPRISE! ✨<br>May this year be your best one yet 💗</div>
+ </div>
+</section>
+
+<section class="grid">
+ <div class="window">
+  <div class="titlebar"><span>message.txt — Notepad</span><span>×</span></div>
+  <div class="content terminal">
+   <div><span class="prompt">C:\Birthday&gt;</span> type message.txt</div>
+   <br>
+   <div>Dear birthday Moredjana,</div>
+   <div>Today is all about <span style="color:#fff">YOU</span> 💗</div>
+   <br>
+   <div>Loading happiness...</div>
+   <div>[████████████████] 100%</div>
+   <div>Loading good memories...</div>
+   <div>[████████████████] 100%</div>
+   <br>
+   <div>Have the most amazing birthday! ✨<span class="cursor">_</span></div>
+  </div>
+ </div>
+
+ <div class="window">
+  <div class="titlebar"><span>Windows Media Player</span><span>×</span></div>
+  <div class="content player">
+   <div class="screen">♫ NOW PLAYING<br><strong>Happy Birthday 🎂</strong></div>
+   <audio id="music" controls loop style="width:100%">
+    <source src="birthday.mp3" type="audio/mpeg">
+   </audio>
+   <div class="progress"><i></i></div>
+   <p>♪ birthday_mode.mp3</p>
+  
+  </div>
+ </div>
+</section>
+
+<section class="window">
+ <div class="titlebar"><span>memories.exe — My Pictures</span><span class="controls"><b>_</b><b>□</b><b>×</b></span></div>
+ <div class="content">
+  <div class="memories">
+   <div class="photo" style="--r:-2deg"><img src="images/memory1.jpg"><div class="caption">memory_01.jpg</div></div>
+   <div class="photo" style="--r:2deg"><img src="images/memory2.jpg"><div class="caption">memory_02.jpg</div></div>
+   <div class="photo" style="--r:-1deg"><img src="images/memory3.jpg"><div class="caption">memory_03.jpg</div></div>
+   <div class="photo" style="--r:2deg"><img src="images/memory4.jpg"><div class="caption">memory_04.jpg</div></div>
+   <div class="photo" style="--r:-3deg"><img src="images/memory5.jpg"><div class="caption">memory_05.jpg</div></div>
+   <div class="photo" style="--r:1deg"><img src="images/memory6.jpg"><div class="caption">memory_06.jpg</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="window">
+ <div class="titlebar"><span>final_message.txt</span><span>×</span></div>
+ <div class="content note">
+  <p>Sorry I didn't have a lot of pictures, but I really did try my best. 🥹💗</p>
+  <p>At the end, I'm using pictures of <strong>the best photographer in the world</strong>. 📸</p>
+  <p>I wish you a very happy birthday and a <strong>successful year ahead</strong>. 💖✨</p>
+ </div>
+</section>
+
+<section class="window gift">
+ <div class="titlebar"><span>surprise.exe</span><span>×</span></div>
+ <div class="content">
+  <div class="giftbox" onclick="openGift()">🎁</div>
+  <h2>There might be one more surprise...</h2>
+  <button class="btn" onclick="openGift()">CLICK ME 💗</button>
+ </div>
+</section>
+
+</main>
+
+<div class="taskbar"><div class="start"> Start</div><div class="task">♡ birthday.exe</div><div class="task">📸 memories</div><div class="task">♫ music</div><div class="clock" id="clock">12:00</div></div>
+<div class="modal" id="modal"><button class="close" onclick="closeModal()">× CLOSE</button><img id="modalImg" src=""></div>
+
+<script>
+function openGift(){
+ document.getElementById('surprise').classList.remove('hidden');
+ const audio=document.getElementById('music');
+ if(audio) audio.play().catch(()=>{});
+ for(let i=0;i<55;i++){
+  const s=document.createElement('span');s.textContent=['✦','♥','★','✧'][Math.floor(Math.random()*4)];
+  s.className='star';s.style.left=Math.random()*100+'vw';s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(s);
+  setTimeout(()=>s.remove(),7000);
+ }
+}
+document.querySelectorAll('.photo img').forEach(img=>img.addEventListener('click',()=>{document.getElementById('modalImg').src=img.src;document.getElementById('modal').classList.add('show')}));
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+setInterval(tick,1000);tick();
+</script>
+</body>
+</html>
